@@ -430,7 +430,7 @@ edge stays on the screen edge. It grows and shrinks with the spring as you move 
 
 - **Open it** with a gesture from `menuWith`, the `menuKey` keybind, `"openAction": "menu"`, or
   `quickshell ipc -p $OMARCHY_PATH/shell call notch menu root`. Instead of `root`, you can pass
-  any menu id or alias (`system`, `power-menu`, `style.font`). An alias for an action runs it
+  any menu id or alias (`system`, `power-menu`, `appearance.font`). An alias for an action runs it
   directly.
 - **Close it** by picking a row, pressing Escape, clicking outside, or using the same trigger or
   call again.

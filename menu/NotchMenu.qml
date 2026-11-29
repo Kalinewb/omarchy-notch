@@ -178,7 +178,10 @@ Item {
   property int dividerHeight: Style.space(17)
   property bool searchDivider: false
   property int layoutSerial: 0
-  property int cardWidth: Math.min(root.dmenuActive ? Style.space(root.dmenuWidth) : ((root.activeMenu === "trigger.capture.screenrecord" || root.activeMenu === "style.font") ? Style.space(520) : Style.space(300)), root.maxWidth)
+  // The menus Omarchy draws wide. "style.font" is where the fonts were before
+  // 4.5; they are under "appearance.font" now.
+  readonly property var wideMenus: ["trigger.capture.screenrecord", "appearance.font", "update.kernel", "style.font"]
+  property int cardWidth: Math.min(root.dmenuActive ? Style.space(root.dmenuWidth) : ((root.wideMenus.indexOf(root.activeMenu) !== -1) ? Style.space(520) : Style.space(300)), root.maxWidth)
   property int visibleRowsHeight: root.dmenuActive ? dmenuRowListHeight(layoutSerial, displayModel.count, filterText) : rowListHeight(layoutSerial, displayModel.count, filterText, searchDivider)
   property int cardHeight: root.dmenuActive
     ? Math.min(contentMargin * 2 + headerHeight + (mode === "input" ? 0 : contentSpacing + visibleRowsHeight), root.maxHeight)

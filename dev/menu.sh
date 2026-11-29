@@ -162,9 +162,12 @@ menu_open emoji 1
 e=$(g)
 check "an alias naming an action runs it (dry run) and the notch never opens" "omarchy-menu-emoji false false compact" \
   "$(jq -r '"\(.menu.lastAction) \(.menu.open) \(.menu.opened) \(.state)"' <<<"$e")"
-menu_open style.font
+# Where the fonts are differs by release: appearance.font since Omarchy 4.5, style.font before.
+fonts=style.font
+grep -q '"appearance.font"' "$SHELL_PATH/default/omarchy/omarchy-menu.jsonc" 2>/dev/null && fonts=appearance.font
+menu_open "$fonts"
 f=$(g)
-check "a wide menu (style.font) widens the notch to its card width" "true true" \
+check "a wide menu ($fonts) widens the notch to its card width" "true true" \
   "$(jq -r '.menu.card.width > 300' <<<"$f") $(near "$(jq -r .bar.width <<<"$f")" "$(jq -r .menu.card.width <<<"$f")")"
 menu_open apps 0
 for _ in $(seq 1 30); do sleep 0.1; (( $(g | jq -r .menu.rows) > 0 )) && break; done

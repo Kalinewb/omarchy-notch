@@ -240,7 +240,7 @@ detect_osd_companion() {
   local want; want=$(setting .bar.notch.replaceOsd)
   local state; state=$(companion_state "$OSD_COMPANION")
   if [[ $want != true ]]; then
-    point osd-companion ok "Omarchy's own OSD is in use" "\"Show the OSD in the notch\" is off."
+    point osd-companion ok "Omarchy's own OSD is in use" "Volume and brightness is off, under In the notch in Settings."
     return
   fi
   case $state in
@@ -316,7 +316,7 @@ detect_menu_replace_companion() {
   local want; want=$(setting .bar.notch.replaceMenu)
   local state; state=$(companion_state)
   if [[ $want != true ]]; then
-    point menu-replace-companion ok "Omarchy's own menu is in use" "\"Replace the Omarchy menu\" is off."
+    point menu-replace-companion ok "Omarchy's own menu is in use" "Menu is off, under In the notch in Settings."
     return
   fi
   case $state in
@@ -396,14 +396,14 @@ detect_menu_keys_bypass() {
   if [[ $state != active ]]; then
     point menu-keys-bypass info "Menu keys call the notch directly" \
       "$keys open the notch's menu without going through Omarchy. That works today." \
-      "$(strings "Turn \"Replace the Omarchy menu\" on in Settings first, then put the keys on Omarchy's defaults.")" "$items"
+      "$(strings "Turn Menu on under In the notch in Settings first, then put the keys on Omarchy's defaults.")" "$items"
     return
   fi
   local disabled; disabled=$(hypr_pause_reason)
   (( late > 0 )) && disabled="a later file sets those keys, so they can't be moved from here."
   point menu-keys-bypass fix "Some menu keys ignore the menu switch" \
     "Moves them back onto Omarchy's keys. You can undo it." \
-    "$(strings "$keys open the notch's menu directly, so \"Replace the Omarchy menu\" can't switch them back." "Fix appends a marked block to ~/.config/hypr/bindings.lua that puts each key back on Omarchy's own default.")" \
+    "$(strings "$keys open the notch's menu directly, so the Menu switch can't move them back." "Fix appends a marked block to ~/.config/hypr/bindings.lua that puts each key back on Omarchy's own default.")" \
     "$items" "$(fixspec block "Move keys" "$files" "$(strings "hyprctl reload")" medium false "$disabled")"
 }
 

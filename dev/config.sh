@@ -452,6 +452,8 @@ check "7d. a dozen changes: the three that change keys or plugins come first, ma
 check "7e. the lines use the panel's words and no key names" "" "$(nc import "$sb/in.json" | grep -E 'bottomRadius|filletRadius|compactWidth|hiddenPlugins|autoHide|openKey|glowStyle|batteryGlow' | paste -sd'|')"
 check "7f. Width  180 px → 220 px and Track and charger pop-ups  On → Off read in the panel's words" "Width  180 px → 220 px|Track and charger pop-ups  On → Off" \
   "$(nc import "$sb/in.json" | grep -E '^  (Width|Track)' | sed 's/^ *//' | paste -sd'|')"
+check "7g. an unset glow style is the bottom glow the notch draws, so setting it to Bottom is no change" "" \
+  "$(nc import "$sb/in.json" | grep -E 'Charging glow|Outline')"
 
 # ---------------------------------------------------------------------------------
 # 5h  The ceiling clamps what changes, not what is already there

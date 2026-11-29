@@ -409,7 +409,8 @@ def eff($lay):
       compact: items("compact"; []),
       autoHide: $ah,
       batteryGlow: (u("batteryGlow") != false),
-      glowStyle: (if u("glowStyle") == "bottom" then "bottom" else "outline" end),
+      # The outline glow is parked (Bar.qml notchGlowStyle): everything draws the bottom one.
+      glowStyle: (if env.NOTCH_GLOW_OUTLINE == "1" and (u("glowStyle") // "outline") == "outline" then "outline" else "bottom" end),
       openWith: $ow, settingsWith: $sw, menuWith: $mw,
       openAction: (str("openAction") | if inl(["widgets", "clock", "battery", "plugin", "settings", "menu"]) then . else "widgets" end),
       openPlugin: str("openPlugin"),

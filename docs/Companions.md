@@ -81,8 +81,6 @@ These are in the code or its comments, not fixed here (documentation-only change
 - Its header comment still describes two or three companions (menu, OSD, notifications); there are
   seven, and its `LABEL` default covers only OSD, notifications and "menu" (the notch passes
   the label for the rest).
-- `bin/notch-companion install` fails with "<id> already replaces Omarchy's menu." for a conflict
-  on any companion, not only the menu.
 - `README.md` says the notch installs three companions; the picker companions are a fourth to
   seventh and are installed by `hostedPanels`, which the README does not describe (it is in
   `SURFACE-HOSTING.md` and `dev/own-window-hosting.md`).

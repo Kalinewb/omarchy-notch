@@ -215,7 +215,7 @@ install_companion() { # install_companion <status file>
   begin "$status" install
   session_locked && { fail "$status" "The session is locked."; return 1; }
   conflict=$(conflict_id)
-  [[ -n $conflict ]] && { fail "$status" "$conflict already replaces Omarchy's menu."; return 1; }
+  [[ -n $conflict ]] && { fail "$status" "$conflict already replaces Omarchy's $LABEL."; return 1; }
   sync_files 1 "$status"; rc=$?
   (( rc == 1 )) && return 1
   write "$status" '.step = "enabling"'

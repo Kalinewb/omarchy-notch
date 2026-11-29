@@ -1484,8 +1484,9 @@ Item {
   //   hoverItems     what hovering shows when "hover" is not in openWith: any of
   //                  "clock", "date", "media", "battery" (default none) ...
   //   hoverPlugins   ... together with any bar widgets, by id (default none).
-  //                  With both empty, hovering does nothing; with "hover" in
-  //                  openWith, hovering opens the notch (openAction) instead.
+  //                  With both empty, or nothing of them to show right now,
+  //                  hovering does nothing; with "hover" in openWith, hovering
+  //                  opens the notch (openAction) instead.
   //   openAction     what every other trigger (click, keybind, …) opens:
   //                  "widgets", "clock", "battery", "plugin", "settings" or
   //                  "menu" (default "widgets")
@@ -4175,11 +4176,23 @@ Item {
       else openView(root.notchOpenAction, "click")
     }
 
+    // Whether the hover view would have anything in it right now. The settings
+    // say what it may show; media with nothing playing, a battery on a desktop
+    // and a widget that is missing or draws nothing leave it empty, and a grown
+    // notch with nothing on it reads as broken.
+    function hoverViewHasContent() {
+      if (hoverGlanceProbe.implicitWidth > 0) return true
+      return root.notchHoverPlugins.some(function(id) {
+        var item = root.widgetItemFor(id)
+        return !!item && item.implicitWidth > 0
+      })
+    }
+
     // Open `requested` because of a hover or a click (any non-hover trigger).
     // "hover" is the hover view: the hover items next to the hover plugins.
     function openView(requested, how) {
       if (requested === "none") return
-      if (requested === "hover" && !root.notchHoverShowsSomething) return
+      if (requested === "hover" && !hoverViewHasContent()) return
       if (requested === "settings") { openSettings(); return }
       if (requested === "menu") { openMenu("root"); return }
       if (requested === "setup") { openSetup(); return }
@@ -5042,6 +5055,7 @@ Item {
 
     Island {
       id: island
+      objectName: "island"
 
       x: (barWindow.width - width) / 2
       y: 0
@@ -5263,6 +5277,7 @@ Item {
           Glance {
             player: root.mediaPlayer
             id: expandedGlance
+            objectName: "openGlance"
             // The row hides by opacity, and an item inside a parent with
             // opacity 0 still reports `visible: true` and an opacity of its
             // own: transparent is not hidden. So this glance cannot tell from
@@ -5287,6 +5302,10 @@ Item {
               : root.batteryMode === "critical" || root.batteryMode === "low" ? root.notchLowColor : root.notchForeground
             fontFamily: root.fontFamily
             fontSize: Style.font.body
+
+            // A readout, not a button: a left press on it must not reach the
+            // notch, which would close from under the pointer.
+            MouseArea { anchors.fill: parent }
           }
           RightModules { anchors.verticalCenter: parent.verticalCenter; filter: widgetRow.filter }
         }

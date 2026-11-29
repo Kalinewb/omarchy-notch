@@ -6401,7 +6401,11 @@ Item {
     // ever changes when the widget itself does. The second pass catches a panel
     // whose own Loader finishes after the widget's root does.
     property var panelController: null
-    function resolvePanelController() { slot.panelController = root.hosting.controllerOf(slot.activeItem) }
+    function resolvePanelController() {
+      // The second pass runs a turn later: a removed plugin's slot may be on its way out by then.
+      if (!root || !root.hosting) return
+      slot.panelController = root.hosting.controllerOf(slot.activeItem)
+    }
 
     onActiveItemChanged: {
       Qt.callLater(injectProps)

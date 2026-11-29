@@ -73,7 +73,8 @@ declared" means nothing in the repository states one.
   menu/platform/back/panels <pass|fail>, Omarchy <version>`.
 - `dev/upstream.sh` reports **8 of 9** recorded files moved against 4.5.0-3, and one of them
   (`plugins/notifications/NotificationLogic.js`) no longer exists upstream. Details and the
-  command output are in the ledger. The menu fork (`menu/NotchMenu.qml`) has not been ported past
+  command output are in the ledger. Since 2026-11-27 the script reports that file as `GONE`, and
+  the OSD copy and the menu `BarWidget.qml` as `NOT RECORDED` until the next port. The menu fork (`menu/NotchMenu.qml`) has not been ported past
   4.0.5.
 - README says "Omarchy 4.0.5's `Menu.qml`", which is the recorded baseline, not the installed
   version.

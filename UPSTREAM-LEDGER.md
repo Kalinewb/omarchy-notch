@@ -54,10 +54,10 @@ the installed file: a size, not a review.
 | `Ui/NumberField.qml` | Number field look | `NotchNumberField.qml` | as above | as above | `dev/upstream.sh`: **same**. |
 | `plugins/bar/Bar.qml` | The whole bar: slots, widget hosting, popout handling, `bar-off`, injected properties, layer namespace `omarchy-bar` | `Bar.qml` (6465 lines): started from `omarchy.bar`, full-width strip replaced by the notch | `dev/lint.sh` (allowance recomputed from the installed file), `dev/contract.sh` (runs the real `Bar.qml`), `dev/surface.sh`, and the rest of `dev/check.sh` | Another bar: `omarchy plugin enable omarchy.bar` | **Diffed: moved** (2067 changed lines vs the recorded 2093-line copy; installed is 3222 lines). Never re-ported as a whole. |
 | `plugins/bar/BarModel.js` | Layout parsing | `BarModel.js`: byte-identical to the recorded copy | `dev/lint.sh`, `dev/contract.sh` | as above | **Diffed: moved** (622 changed lines). |
-| `plugins/osd/OsdModel.js` | Icon choice and payload to state | `osd-model.js`: byte-identical to `dev/upstream/osd/OsdModel.js` (`cmp`). **Not in `dev/upstream.sh`'s file list or `upstream.json`** | `dev/osd.sh` | Omarchy's own OSD card | **Diffed: moved.** 4.5.0-3 adds an `fmt` argument to `stateForShow` so percentages use the display language's digits. The notch's copy lacks it; digits stay Latin. |
+| `plugins/osd/OsdModel.js` | Icon choice and payload to state | `osd-model.js`: byte-identical to `dev/upstream/osd/OsdModel.js` (`cmp`). In `dev/upstream.sh`'s file list since 2026-11-27, not yet in `upstream.json` (reported `NOT RECORDED`) | `dev/osd.sh` | Omarchy's own OSD card | **Diffed: moved.** 4.5.0-3 adds an `fmt` argument to `stateForShow` so percentages use the display language's digits. The notch's copy lacks it; digits stay Latin. |
 | `plugins/osd/Osd.qml` | Registers `IpcHandler { target: "osd" }`; payload shape | Recorded verbatim in `dev/upstream/osd/Osd.qml` for reference; not forked. The companion loads the installed file lazily by URL | `dev/osd.sh` (against `dev/harness/FakeStockOsd.qml`) | Omarchy's own OSD | **Diffed: moved** (recorded copy vs installed differ). The `osd` target is still there (`grep`). |
 | `plugins/menu/BarWidget.qml` | The menu button | `companion/kalinewb.notch-menu/BarWidget.qml`: header says copied from 4.0.3; uses `WidgetButton`, `moduleName: "kalinewb.notch-menu"` | `dev/menu-replace.sh` (names it; depth unverified) | Disabling the companion restores `omarchy.menu`'s own button | **Diffed: differs.** 4.5.0-3 uses `BarIconButton`; the companion still uses `WidgetButton` (type still exists in `Ui/`). |
-| `plugins/notifications/Service.qml` and `NotificationLogic.js` | **Not copied.** Recorded copies are 4.0.5's old service. The companion runs the installed `Service.qml` unchanged by URL | `dev/upstream/notifications/*` is reference only | n/a for the copy | n/a | **Both reported moved by `dev/upstream.sh`, but `NotificationLogic.js` no longer exists in 4.5.0-3** (`ls`): the entry is dead and the script reports it as moved. `Service.qml` changed by 2221 lines. The record is stale for notifications; the live shape is in the next section. |
+| `plugins/notifications/Service.qml` and `NotificationLogic.js` | **Not copied.** Recorded copies are 4.0.5's old service. The companion runs the installed `Service.qml` unchanged by URL | `dev/upstream/notifications/*` is reference only | n/a for the copy | n/a | **`NotificationLogic.js` no longer exists in 4.5.0-3** (`ls`): since 2026-11-27 it is off `dev/upstream.sh`'s file list, and the script reports the recorded entry as `GONE` until the next `--record`. `Service.qml` changed by 2221 lines. The record is stale for notifications; the live shape is in the next section. |
 
 ## Shape dependencies (nothing copied)
 
@@ -76,8 +76,9 @@ the installed file: a size, not a review.
 
 ## Gaps in the record itself
 
-- `dev/upstream.sh`'s file list omits the OSD copy, the menu `BarWidget.qml`, and every shape row
-  above. `upstream.json` is 4.0.5-1 and still names a file that no longer exists upstream.
+- `dev/upstream.sh`'s file list omits every shape row above. `upstream.json` is 4.0.5-1: it still
+  names a file that no longer exists upstream, and lacks the OSD copy and the menu `BarWidget.qml`
+  until a port is done and recorded.
 - `dev/upstream.sh` exits 1 with 8 moved files, which is the correct signal, but nothing makes a
   release depend on it (COMPATIBILITY.md, "What does not exist yet").
 - Nothing records, per row, who reviewed a move and what they decided. The outcome column in this

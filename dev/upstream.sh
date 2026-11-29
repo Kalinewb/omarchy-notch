@@ -36,7 +36,8 @@ FILES=(
   "plugins/bar/Bar.qml:bar/Bar.qml"
   "plugins/bar/BarModel.js:bar/BarModel.js"
   "plugins/notifications/Service.qml:notifications/Service.qml"
-  "plugins/notifications/NotificationLogic.js:notifications/NotificationLogic.js"
+  "plugins/osd/OsdModel.js:osd/OsdModel.js"
+  "plugins/menu/BarWidget.qml:menu/BarWidget.qml"
 )
 
 version() { omarchy-version 2>/dev/null | tr -d '\n'; }
@@ -66,7 +67,10 @@ echo "${BOLD}Upstream${RESET}  ${DIM}recorded against Omarchy $recorded, this ma
 changed=0
 while read -r up want; do
   got=$(sha "$SRC/$up")
-  if [[ $got == "$want" ]]; then
+  if [[ ! -f $SRC/$up ]]; then
+    changed=$((changed + 1))
+    echo "  ${RED}GONE${RESET}  $up"
+  elif [[ $got == "$want" ]]; then
     echo "  ${GREEN}same${RESET}  $up"
   else
     changed=$((changed + 1))
@@ -74,6 +78,14 @@ while read -r up want; do
     echo "        ${DIM}diff -u $SRC/$up $OUT/$(grep -m1 "^$up:" <<<"$(printf '%s\n' "${FILES[@]}")" | cut -d: -f2)${RESET}"
   fi
 done < <(jq -r '.files | to_entries[] | "\(.key) \(.value)"' "$RECORD")
+
+# A file added to the list since the last --record has nothing to compare with.
+for pair in "${FILES[@]}"; do
+  up=${pair%%:*}
+  jq -e --arg k "$up" '.files | has($k)' "$RECORD" >/dev/null && continue
+  changed=$((changed + 1))
+  echo "  ${RED}NOT RECORDED${RESET} $up"
+done
 
 echo
 if (( changed )); then echo "$changed file(s) moved upstream; port them, then ./dev/upstream.sh --record"; exit 1; fi

@@ -81,8 +81,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "battery",
@@ -170,8 +170,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "clock",
@@ -259,8 +259,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "compact",
       "view": "widgets",
@@ -348,8 +348,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "widgets",
@@ -437,8 +437,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "compact",
       "view": "widgets",
@@ -526,8 +526,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "widgets",
@@ -627,8 +627,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "battery",
@@ -726,8 +726,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "clock",
@@ -825,8 +825,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "compact",
       "view": "widgets",
@@ -924,8 +924,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "widgets",
@@ -1023,8 +1023,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "compact",
       "view": "widgets",
@@ -1122,8 +1122,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "widgets",
@@ -1218,8 +1218,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "battery",
@@ -1312,8 +1312,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "clock",
@@ -1403,8 +1403,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "hover",
@@ -1490,8 +1490,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "plugin",
@@ -1584,8 +1584,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "compact",
       "view": "widgets",
@@ -1678,8 +1678,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "widgets",
@@ -1770,8 +1770,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "battery",
@@ -1860,8 +1860,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "clock",
@@ -1943,8 +1943,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "hover",
@@ -2033,8 +2033,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "widgets",
@@ -2123,8 +2123,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "compact",
       "view": "widgets",
@@ -2213,8 +2213,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "widgets",
@@ -2307,8 +2307,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "battery",
@@ -2399,8 +2399,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "clock",
@@ -2486,8 +2486,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "compact",
       "view": "plugin",
@@ -2573,8 +2573,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "plugin",
@@ -2665,8 +2665,8 @@
       "rowShown": false,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "compact",
       "view": "widgets",
@@ -2757,8 +2757,8 @@
       "rowShown": true,
       "settingsOpen": false,
       "settingsPanel": {
-        "height": 468,
-        "width": 424
+        "height": 442,
+        "width": 400
       },
       "state": "expanded",
       "view": "widgets",

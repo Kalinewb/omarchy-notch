@@ -29,7 +29,9 @@ commits the marketplace verified.
 
 When GitHub has a newer notch, the resting notch pops down into a small notice with **Later**
 and **Update**. Update installs it in the background and restarts the shell, and the notch then
-says "Notch updated" for a few seconds. Later hides that version until a newer one comes out. If
+says "Notch updated" for a few seconds. The notice's buttons (and those of a finished plugin job's
+notice) ignore a press in the first half second after it pops down, so a click meant for the notch
+never starts an update. Later hides that version until a newer one comes out. If
 an update fails, the notice shows why until you dismiss it. Opening the notch covers the notice,
 and hovering it never opens the notch, so the pointer can reach the buttons.
 
@@ -246,7 +248,9 @@ shows in the notch: its glyph and summary on the resting row, the body wrapped u
   app), right click dismisses it. Both are Omarchy's own calls, not a copy of what they do: through
   the companion, straight into Omarchy's service for that toast; without it, through the
   `notifications` IPC target Omarchy's keybinds use (`invokeLast`, `dismissOne`). Pointing at it does
-  not turn the notch into its hover view, and holds its clock while the pointer is on it.
+  not turn the notch into its hover view, and holds its clock while the pointer is on it. A press in
+  the first half second after a toast appears on the notch does nothing at all: it was aimed at the
+  notch it replaced, and must not open a link you never saw.
 - **How long it stays** (Settings → Advanced → **Notification time**): **Until I act**, or 3, 6
   (the default), 10 or 30 seconds; `omarchy-shell notch set notificationSeconds 45` sets any other
   number from 1 to 60. The notch's copy keeps its own time, so it

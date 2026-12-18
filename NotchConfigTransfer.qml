@@ -187,6 +187,7 @@ Row {
   Timer { id: clearTimer; interval: 4000; onTriggered: if (root.phase === "idle" && root.snapshot === "") root.note = "" }
 
   Text {
+    textFormat: Text.PlainText
     anchors.verticalCenter: parent.verticalCenter
     visible: root.note !== ""
     text: root.note

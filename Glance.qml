@@ -74,6 +74,7 @@ Item {
   Component {
     id: clockItem
     Text {
+      textFormat: Text.PlainText
       text: Qt.formatDateTime(clock.date, root.clockFormat)
       color: root.foreground
       font.family: root.fontFamily
@@ -85,6 +86,7 @@ Item {
   Component {
     id: dateItem
     Text {
+      textFormat: Text.PlainText
       text: Qt.formatDateTime(clock.date, root.dateFormat)
       color: root.dimForeground
       font.family: root.fontFamily
@@ -162,6 +164,7 @@ Item {
         }
 
         Text {
+          textFormat: Text.PlainText
           anchors.verticalCenter: parent.verticalCenter
           text: root.batteryPercent + "%"
           color: root.batteryCharging || root.batteryColor !== root.foreground ? root.batteryColor : root.dimForeground
@@ -203,6 +206,7 @@ Item {
         }
 
         Text {
+          textFormat: Text.PlainText
           width: Math.min(implicitWidth, root.mediaMaxWidth)
           anchors.verticalCenter: parent.verticalCenter
           text: root.trackArtist ? root.trackTitle + "  ·  " + root.trackArtist : root.trackTitle

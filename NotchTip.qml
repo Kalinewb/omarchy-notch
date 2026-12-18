@@ -74,6 +74,7 @@ Item {
   }
 
   Text {
+    textFormat: Text.PlainText
     id: label
     width: parent.width
     anchors.verticalCenter: parent.verticalCenter

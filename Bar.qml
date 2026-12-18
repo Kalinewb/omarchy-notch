@@ -1763,6 +1763,11 @@ Item {
   // (OMARCHY_REDUCED_MOTION=1, alias NOTCH_REDUCED_MOTION=1). Pages cut their
   // fades and resizes, and every looping animation stops.
   readonly property bool reducedMotion: Quickshell.env("OMARCHY_REDUCED_MOTION") === "1" || Quickshell.env("NOTCH_REDUCED_MOTION") === "1"
+  // How long something that pops up on the notch (a notification, the update and
+  // plugin notices) ignores pointer presses after it appears. A press that soon
+  // was aimed at what was there a moment before -- the notch -- and must not
+  // open a notification's link or start an update. Keys are never held back.
+  readonly property int pressArmMs: 500
   readonly property string keybindTag: Quickshell.env("NOTCH_KEYBIND_TAG") || ""
   readonly property var keybindActions: ({
     open: { method: "toggle", description: "Open or close the notch" + keybindTag },
@@ -3638,6 +3643,15 @@ Item {
     // symmetric sideways expansion and nothing else -- so this is the peek's
     // geometry with the activity's content, on the same spring and silhouette.
     readonly property var activityLine: root.activityLine
+    // Which activity line is under the pointer right now, and since when:
+    // trigger() holds a press back for pressArmMs after it changes. Only which
+    // line it is, not its words, so a toast that updates in place (a progress
+    // message) stays clickable.
+    readonly property string drawnActivity: notchState === "activity" && activityLine
+      ? String(activityLine.owner) + "\u0001" + String(activityLine.key) : ""
+    property real activityShownAt: 0
+    onDrawnActivityChanged: activityShownAt = drawnActivity === "" ? 0 : Date.now()
+    function activityArmed() { return Date.now() - activityShownAt >= root.pressArmMs }
     readonly property bool activityPresent: !root.notchAway && activityLine !== null
     // The line on the notch is one of Omarchy's toasts. Pointing at it is
     // reaching for the toast, not for the notch's hover view.
@@ -4155,6 +4169,9 @@ Item {
       if (notificationShown && notchState === "activity") {
         var act = name === "click" || name === "doubleClick" || name === "longPress" ? "open"
           : name === "rightClick" || name === "longRightClick" ? "dismiss" : ""
+        // It has only just appeared: the press was meant for the notch it replaced.
+        // Swallowed whole, so it neither runs the toast nor reaches the notch.
+        if (act !== "" && !activityArmed()) return
         if (act !== "") { root.notificationsSource.interact(String(activityLine.key), act); return }
       }
       if (root.settingsWith(name)) {

@@ -199,6 +199,7 @@ Item {
     height: root.headerHeight
 
     Text {
+      textFormat: Text.PlainText
       id: titleText
       anchors.verticalCenter: parent.verticalCenter
       text: "Notch"
@@ -522,6 +523,7 @@ Item {
       CursorFill { visible: group.fold && nav.at === group.rid }
 
       Text {
+        textFormat: Text.PlainText
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
         text: group.fold ? group.title + "  " + (group.open ? "▾" : "▸") : group.title
@@ -603,6 +605,7 @@ Item {
       HoverHandler { onHoveredChanged: hovered ? nav.hover(row) : nav.unhover(row) }
 
       Text {
+        textFormat: Text.PlainText
         anchors.left: parent.left
         anchors.right: row.foldable ? stateLabel.left : slot.left
         anchors.rightMargin: Style.space(10)
@@ -624,6 +627,7 @@ Item {
       }
 
       Text {
+        textFormat: Text.PlainText
         id: stateLabel
         visible: row.foldable
         anchors.right: parent.right
@@ -775,6 +779,7 @@ Item {
     opacity: enabled ? 1 : 0.35
 
     Text {
+      textFormat: Text.PlainText
       anchors.right: parent.right
       anchors.rightMargin: Style.space(10)
       anchors.verticalCenter: parent.verticalCenter
@@ -824,6 +829,7 @@ Item {
     }
 
     Text {
+      textFormat: Text.PlainText
       anchors.left: parent.left
       anchors.leftMargin: Style.space(10)
       anchors.verticalCenter: parent.verticalCenter
@@ -838,6 +844,7 @@ Item {
       spacing: Style.space(6)
 
       Text {
+        textFormat: Text.PlainText
         anchors.verticalCenter: parent.verticalCenter
         text: keyLine.recording ? (keyLine.hint || "press keys…") : (keyLine.hint || (keyLine.current ? keyLine.current + (keyLine.takenBy ? " · taken by " + keyLine.takenBy : "") : "none"))
         color: keyLine.recording || keyLine.hint ? root.accent : root.foreground

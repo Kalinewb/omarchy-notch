@@ -20,6 +20,12 @@ Item {
   // What to show; kept by the notch while it shrinks away.
   property string notice: ""
 
+  // A press in the first moments after the notice pops down, or changes, was
+  // aimed at the notch it grew out of: the buttons ignore it (Bar.pressArmMs).
+  property real shownAt: Date.now()
+  onNoticeChanged: shownAt = Date.now()
+  function armed() { return !!bar && Date.now() - shownAt >= (bar.pressArmMs || 0) }
+
   readonly property var check: bar && bar.updateCheckResult ? bar.updateCheckResult : ({})
   readonly property var job: bar && bar.updateJob ? bar.updateJob : ({})
   readonly property color foreground: bar ? bar.notchForeground : "#ffffff"
@@ -142,7 +148,7 @@ Item {
         fontFamily: root.fontFamily
         fontSize: Style.font.bodySmall
         horizontalPadding: Style.space(10)
-        onClicked: if (root.bar) root.bar.snoozeUpdate()
+        onClicked: if (root.armed()) root.bar.snoozeUpdate()
       }
 
       NotchButton {
@@ -161,7 +167,7 @@ Item {
         fontFamily: root.fontFamily
         fontSize: Style.font.bodySmall
         horizontalPadding: Style.space(12)
-        onClicked: if (root.bar) root.bar.startUpdate()
+        onClicked: if (root.armed()) root.bar.startUpdate()
       }
 
       NotchButton {
@@ -175,7 +181,7 @@ Item {
         fontFamily: root.fontFamily
         fontSize: Style.font.bodySmall
         horizontalPadding: Style.space(10)
-        onClicked: if (root.bar) root.bar.ackUpdate()
+        onClicked: if (root.armed()) root.bar.ackUpdate()
       }
     }
   }

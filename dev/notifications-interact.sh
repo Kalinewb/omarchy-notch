@@ -11,7 +11,9 @@
 # 3. Left click opens it, right click dismisses it, by Omarchy's own calls: its
 #    service (`activate` / `closeToast`, by the card's key) when the companion has it loaded, its `notifications` IPC target
 #    (the one its keybinds use) when not, and for a toast that has already
-#    ended, what the service would have done with the toast's data.
+#    ended, what the service would have done with the toast's data. A press in
+#    the first half second after a toast appears was meant for the notch: it is
+#    swallowed (Bar.pressArmMs), so presses below wait 0.8 s after a claim.
 #
 # A test notch has no pointer: `notch pointer` and `notch press` stand in for
 # one, going down the same functions the real handlers call. A fake
@@ -200,7 +202,7 @@ clear_files; : >"$cli"
 start '{"batteryPeek":false,"openWith":["click"],"settingsWith":["rightClick"],"notificationStay":true}'
 put k7 "$(now_s)" "Click me"
 wait_for '.claimed' 1
-sleep 0.6
+sleep 0.8
 n press click >/dev/null; sleep 0.6
 check "18. left click: opened through Omarchy's IPC (invokeLast), the notch copy gone" "-q notifications invokeLast|0 dismissed" \
   "$(cli_calls)|$(notifs | jq -r .claimed) $(state_of k7)"
@@ -210,11 +212,22 @@ drop k7; sleep 0.5
 : >"$cli"
 put k8 "$(now_s)" "Dismiss me"
 wait_for '.claimed' 1
-sleep 0.6
+sleep 0.8
 n press rightClick >/dev/null; sleep 0.6
 check "20. right click: dismissed through Omarchy (dismissOne), and the settings did not open" "-q notifications dismissOne|0 compact false" \
   "$(cli_calls)|$(notifs | jq -r .claimed) $(st) $(n geometry | jq -r .settingsOpen)"
 drop k8; sleep 0.5
+# A press the moment a toast appears was aimed at the notch it replaced.
+: >"$cli"
+put k8b "$(now_s)" "Just arrived"
+wait_for '.claimed' 1
+n press click >/dev/null; sleep 0.2
+check "20a. a click as a toast appears is swallowed: the toast is not opened and the notch does not open" "|1 activity" \
+  "$(cli_calls)|$(notifs | jq -r .claimed) $(st)"
+sleep 0.6
+n press click >/dev/null; sleep 0.6
+check "20b. …a moment later the same click opens it" "-q notifications invokeLast|0" "$(cli_calls)|$(notifs | jq -r .claimed)"
+drop k8b; sleep 0.5
 
 # No toast: the same presses are the notch's own again.
 n press click >/dev/null; sleep 0.9
@@ -268,6 +281,7 @@ t popup k13 >/dev/null
 t popup k98 >/dev/null
 wait_for '.claimed' 1
 check "27. with the service loaded the report says so" "true" "$(notifs | jq -r .service)"
+sleep 0.8
 n press click >/dev/null; sleep 0.6
 check "28. left click: the service is asked to open this toast by its key (one of three on its list), not Omarchy's IPC" '["activate k13"] empty 0' \
   "$(t calls | jq -c .) $(calls_or_empty) $(notifs | jq -r .claimed)"
@@ -275,7 +289,7 @@ drop k13; sleep 0.4
 put k14 "$(now_s)" "Dismissed via the service"
 t popup k14 >/dev/null
 wait_for '.claimed' 1
-sleep 0.4
+sleep 0.8
 n press rightClick >/dev/null; sleep 0.6
 check "29. right click: the service closes that card by its key" "activate k13|close k14 dismissed empty" \
   "$(t calls | jq -r 'join("|")') $(calls_or_empty)"
@@ -283,7 +297,7 @@ drop k14; sleep 0.4
 # …and a toast that is not on its list goes the IPC way.
 put k15 "$(now_s)" "Not on the list"
 wait_for '.claimed' 1
-sleep 0.4
+sleep 0.8
 n press click >/dev/null; sleep 0.6
 check "30. a toast the service does not list falls back to the IPC target" "-q notifications invokeLast" "$(cli_calls)"
 drop k15; sleep 0.4

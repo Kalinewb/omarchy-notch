@@ -26,6 +26,12 @@ Item {
   // What to show; kept by the notch while it shrinks away.
   property string notice: ""
 
+  // A press in the first moments after the notice pops down, or changes, was
+  // aimed at the notch it grew out of: the buttons ignore it (Bar.pressArmMs).
+  property real shownAt: Date.now()
+  onNoticeChanged: shownAt = Date.now()
+  function armed() { return !!bar && Date.now() - shownAt >= (bar.pressArmMs || 0) }
+
   readonly property var job: bar && bar.pluginsJob ? bar.pluginsJob : ({})
   readonly property var entry: bar ? bar.pluginsJobEntry : null
   readonly property color foreground: bar ? bar.notchForeground : "#ffffff"
@@ -184,7 +190,7 @@ Item {
         fontFamily: root.fontFamily
         fontSize: Style.font.bodySmall
         horizontalPadding: Style.space(10)
-        onClicked: if (root.bar) root.bar.ackPluginJob()
+        onClicked: if (root.armed()) root.bar.ackPluginJob()
       }
 
       NotchButton {
@@ -199,7 +205,7 @@ Item {
         fontFamily: root.fontFamily
         fontSize: Style.font.bodySmall
         horizontalPadding: Style.space(10)
-        onClicked: if (root.bar) root.bar.restartShellForPlugins()
+        onClicked: if (root.armed()) root.bar.restartShellForPlugins()
       }
 
       NotchButton {
@@ -216,7 +222,7 @@ Item {
         fontSize: Style.font.bodySmall
         horizontalPadding: Style.space(12)
         // No ack first: the enable job replaces the status file anyway.
-        onClicked: if (root.bar) root.bar.enablePlugin(root.job.id)
+        onClicked: if (root.armed()) root.bar.enablePlugin(root.job.id)
       }
 
       NotchButton {
@@ -232,7 +238,7 @@ Item {
         fontFamily: root.fontFamily
         fontSize: Style.font.bodySmall
         horizontalPadding: Style.space(12)
-        onClicked: if (root.bar) { var id = root.job.id; root.bar.ackPluginJob(); root.bar.openPluginSetup(id) }
+        onClicked: if (root.armed()) { var id = root.job.id; root.bar.ackPluginJob(); root.bar.openPluginSetup(id) }
       }
     }
   }

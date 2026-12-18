@@ -51,6 +51,7 @@ Item {
   HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
 
   Text {
+    textFormat: Text.PlainText
     id: chevron
     objectName: "backChevron"
     anchors.centerIn: parent

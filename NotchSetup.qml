@@ -148,6 +148,7 @@ Item {
     height: root.headerHeight
 
     Text {
+      textFormat: Text.PlainText
       anchors.verticalCenter: parent.verticalCenter
       text: "Needs attention"
       color: root.foreground
@@ -194,6 +195,7 @@ Item {
         bottomPadding: Style.space(10)
 
         Text {
+          textFormat: Text.PlainText
           width: parent.width
           horizontalAlignment: Text.AlignHCenter
           wrapMode: Text.WordWrap
@@ -204,6 +206,7 @@ Item {
         }
 
         Text {
+          textFormat: Text.PlainText
           visible: !root.checkFailed && !root.checking
           width: parent.width
           horizontalAlignment: Text.AlignHCenter
@@ -291,6 +294,7 @@ Item {
       HoverHandler { onHoveredChanged: hovered ? nav.hover(pointRow) : nav.unhover(pointRow) }
 
       Text {
+        textFormat: Text.PlainText
         id: title
         anchors.left: parent.left
         anchors.right: buttons.left
@@ -304,6 +308,7 @@ Item {
       }
 
       Text {
+        textFormat: Text.PlainText
         id: sentence
         anchors.left: parent.left
         anchors.right: buttons.left
@@ -397,6 +402,7 @@ Item {
       NotchCursorFill { page: root; visible: nav.at === snapshotRow.rid && nav.sub < 0 }
 
       Text {
+        textFormat: Text.PlainText
         id: snapTitle
         anchors.left: parent.left
         anchors.right: snapActions.left
@@ -410,6 +416,7 @@ Item {
       }
 
       Text {
+        textFormat: Text.PlainText
         id: snapWhen
         anchors.left: parent.left
         anchors.right: snapActions.left
@@ -492,6 +499,7 @@ Item {
       NotchCursorFill { page: root; visible: nav.at === foldBox.rid }
 
       Text {
+        textFormat: Text.PlainText
         anchors.verticalCenter: parent.verticalCenter
         text: foldBox.title + (foldBox.open ? "  ▾" : "  ▸")
         color: root.dim

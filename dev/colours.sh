@@ -27,6 +27,38 @@ check() { # check <description> <expected> <actual>
   else echo "  ${RED}FAIL${RESET}  $1 ${DIM}(expected '$2', got '$3')${RESET}"; failures=$((failures + 1)); fi
 }
 
+# Text the notch draws is plain text. Qt's default (AutoText) renders markup, and
+# much of what the notch shows comes from elsewhere -- a track title a web page
+# set, a plugin's name, an imported settings code -- so a title like
+# "<img src=https://...>" would be drawn, and fetched. Every Text, Label and
+# TextEdit in the plugin's own QML sets a textFormat, and none sets one that
+# renders markup. Read from the source; no notch needed.
+plain=$(python3 - "$REPO" <<'PY'
+import glob, os, re, sys
+repo = sys.argv[1]
+bad = []
+for f in sorted(glob.glob(f"{repo}/**/*.qml", recursive=True)):
+    rel = os.path.relpath(f, repo)
+    if rel.startswith("dev/"):
+        continue
+    lines = open(f, encoding="utf-8").read().split("\n")
+    for i, line in enumerate(lines):
+        if not re.match(r"\s*(Text|Label|TextEdit)\s*\{", line):
+            continue
+        depth, block = 0, []
+        for l in lines[i:]:
+            block.append(l); depth += l.count("{") - l.count("}")
+            if depth <= 0:
+                break
+        fmt = re.search(r"textFormat:\s*([\w.]+)", "\n".join(block))
+        if not fmt or fmt.group(1) not in ("Text.PlainText",):
+            bad.append(f"{rel}:{i + 1}")
+print(len(bad), " ".join(bad[:5]))
+PY
+)
+check "every Text in the notch's QML is plain text (textFormat: Text.PlainText)" "0" "${plain%% *}"
+[[ ${plain%% *} == 0 ]] || echo "        ${DIM}${plain#* }${RESET}"
+
 SHELL_PATH=$(systemctl --user show-environment 2>/dev/null | sed -n 's/^OMARCHY_PATH=//p' | tail -n 1)
 : "${SHELL_PATH:=${OMARCHY_PATH:-/usr/share/omarchy}}"
 root=$(mktemp -d "${TMPDIR:-/tmp}/omarchy-notch-colours.XXXXXX")
